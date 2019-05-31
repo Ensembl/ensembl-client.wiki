@@ -2,10 +2,13 @@
 
 using brackets in the parameter name, like this?
 `GET /example_objects?genome_id[]=homo_sapiens37&genome_id[]=homo_sapiens38&foo=bar&baz[]=quoxx`
+
 or multiple parameters without the brackets, like this (Dan's favourite)?
 `GET /example_objects?genome_id=homo_sapiens37&genome_id=homo_sapiens38&foo=bar&baz=quoxx`
+
 or using comma-separated values, like this?
 `GET /example_objects?genome_id=homo_sapiens37,homo_sapiens38`
+
 or doing some sort of JSON.stringify of the array, like this:
 `GET /example_objects?genome_id="[homo_sapiens37,homo_sapiens38]"`
 
