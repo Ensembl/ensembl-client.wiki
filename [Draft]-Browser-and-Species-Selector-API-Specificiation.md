@@ -16,9 +16,7 @@ or doing some sort of JSON.stringify of the array, like this:
 
 ## SEARCH ENDPOINT
 
-**Question**: whether the search result should contain alternative assemblies or whether assemblies should be requested from a dedicated endpoint
-
-If a search match item is modified to include alternative assemblies, the response will look like this:
+Example of response
 
 ```typescript
 const sampleMouseSearchResponse = {
@@ -28,9 +26,8 @@ const sampleMouseSearchResponse = {
         genome_id: 'mus_musculus',
         reference_genome_id: null,
         common_name: 'Mouse',
-        assembly_name: 'sometjhing',
+        assembly_name: 'GRCm38.p6',
         scientific_name: 'Mus musculus',
-        subtype: null,
         matched_substrings: [
           {
             length: 3,
@@ -38,52 +35,21 @@ const sampleMouseSearchResponse = {
             match: 'common_name'
           }
         ],
-        alternative_assemblies: [ // <-- array that either is empty or contains alternative assemblies
-          {
-            assembly_name: 'GRCm38.p5',
-            genome_id: 'mus_musculus_bdc'
-          }
-        ],
-      }
+       }
     ]
   ]
 }
 ```
 
-If, however, the search response remains as previously agreed (i.e. without assembly_name and without included assemblies):
+## ALTERNATIVE ASSEMBLIES ENDPOINT
+
+The endpoint accepts `genome_id` as a parameter. The response does not include the assembly associated with the `genome_id` in the request
+
+Example response:
 
 ```typescript
-const sampleMouseSearchResponse = {
-  matches: [
-    [
-      {
-        genome_id: 'mus_musculus',
-        reference_genome_id: null,
-        common_name: 'Mouse',
-        scientific_name: 'Mus musculus',
-        subtype: null,
-        matched_substrings: [
-          {
-            length: 3,
-            offset: 0,
-            match: MatchedFieldName.COMMON_NAME
-          }
-        ]
-      }
-    ]
-  ]
-}
-```
-
-Then every time we select a search match, we will need to query a dedicated endpoint to get the list of assemblies associated with a given genome_id. The response from this dedicated endpoint will look like this (note that the response includes the assembly for the queried genome_id itself, as well as associated assemblies):
-
-```typescript
-const sampleAssociatedAssembliesResponse = {
-  associated_assemblies: [
-    {
-      assembly_name: 'GRCm38.p6',
-      genome_id: 'mus_musculus'
-    },
+const sampleAlternativeAssembliesResponse = {
+  alternative_assemblies: [
     {
       assembly_name: 'GRCm38.p5',
       genome_id: 'mus_musculus_bdc'
@@ -91,9 +57,6 @@ const sampleAssociatedAssembliesResponse = {
   ]
 }
 ```
-
-**Consult:** Nick, Dan, Andy whether a dedicated endpoint is better than including assembly data in the search match
-
 
 ## POPULAR SPECIES ENDPOINT
 
