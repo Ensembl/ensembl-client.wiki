@@ -169,16 +169,19 @@ GET `/ensembl_objects/:object_id`, e.g.: `/ensembl_objects/gene:ENSG000001`
 
 ```typescript
 const objectInfoResponse = {
-  ensembl_object {
-    ensembl_object_id: 'gene:ENSG00000139618',      
-    display_name: 'BRCA2',
+  ensembl_object: {
+    bio_type: 'protein coding',
+    label: 'BRCA2',
+    ensembl_object_id: 'gene:ENSG00000139618',
     location: {
-      start: 32271473,
+      chromosome: '13',
       end: 32437359,
-      chromosome: 13
+      start: 32271473
     },
     object_type: 'gene',
-    stable_id: "ENSG00000139618",
+    spliced_length: 84793,
+    stable_id: 'ENSG00000139618',
+    strand: 'forward'
   }
 }
 ```
@@ -187,17 +190,33 @@ const objectInfoResponse = {
 GET `/ensembl_objects/:object_id/track_list`
 
 ```typescript
-const objectInfoResponse = {
-  ensembl_object_id: 'gene:ENSG00000139618',
+const objectTrackListResponse = {
   track_list: [
     {
-      ensembl_object_id: 'transcript:ENST00000139618',
-      additionalInfo,
-      color,
-      label,
-      name
+      additional_info: 'Protein coding',
+      child_tracks: [
+        {
+          additional_info: 'Protein coding',
+          color: 'BLUE',
+          label: 'ENST00000380152.7',
+          ensembl_object_id: 'transcript-1:ENSG00000139618',
+          support_level: 'MANE Select',
+          track_name: 'gene-feat-1'
+        },
+        {
+          additional_info: 'Nonsense mediated decay',
+          color: 'GREY',
+          label: '	ENST00000470094.1',
+          ensembl_object_id: 'transcript-2:ENSG00000139618',
+          support_level: 'TSL:5',
+          track_name: 'gene-feat-2'
+        }
+      ],
+      label: 'BRCA2',
+      ensembl_object_id: 'gene:ENSG00000139618',
+      track_name: 'gene-feat'
     }
-  ],
+  ]
 }
 ```
  
