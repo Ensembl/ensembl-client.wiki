@@ -12,6 +12,11 @@ or using comma-separated values, like this?
 or doing some sort of JSON.stringify of the array, like this:
 `GET /example_objects?genome_id="[homo_sapiens37,homo_sapiens38]"`
 
+---
+
+We will go ahead with Dan's version as it works for flask.
+`GET /example_objects?genome_id=homo_sapiens37&genome_id=homo_sapiens38&foo=bar&baz=quoxx`
+
 # SPECIES SELECTOR
 
 ## SEARCH ENDPOINT
@@ -21,7 +26,8 @@ Example of response
 ```typescript
 const sampleMouseSearchResponse = {
   matches: [
-    [ // <-- note the nested array
+    [
+      // <-- note the nested array
       {
         genome_id: 'mus_musculus',
         reference_genome_id: null,
@@ -34,11 +40,11 @@ const sampleMouseSearchResponse = {
             offset: 0,
             match: 'common_name'
           }
-        ],
-       }
+        ]
+      }
     ]
   ]
-}
+};
 ```
 
 ## ALTERNATIVE ASSEMBLIES ENDPOINT
@@ -55,7 +61,7 @@ const sampleAlternativeAssembliesResponse = {
       genome_id: 'mus_musculus_bdc'
     }
   ]
-}
+};
 ```
 
 ## POPULAR SPECIES ENDPOINT
@@ -89,21 +95,19 @@ Fields on this object should not be semantically different from identically name
 
 **NOTE**: The backend should host images associated with the popular species (and it should be easy to update them).
 
-
 # GENOME BROWSER
 
 ## URL SCHEMA
 
-`/app/browser/:genome_id?location=13:blah-blah&focus=region:13:1234-123456`
+`/app/browser/:genome_id?location=13:blah-blah&focus=human_sapiens37:region:13:1234-123456`
 
 focus is an optional parameter
 we want a namespace for the value of the focus parameter (gene, transcript, region?)
 
-**Question:** What do focus objects mean, what do they do? Specifically, should you be able to share a url with a focus object that is a region? Do we expect anything focus-object-specific to appear in the trackpanel  if focus object is a region? 
+**Question:** What do focus objects mean, what do they do? Specifically, should you be able to share a url with a focus object that is a region? Do we expect anything focus-object-specific to appear in the trackpanel if focus object is a region?
 Walk us through the behaviour of the reset button (for region focus objects).
 
 If the focus object is a `gene:stable_id`, and someone presses the reset button, how do we convert the focus object into the target destination?
-
 
 ## EXAMPLE OBJECTS ENDPOINT
 
@@ -113,23 +117,24 @@ _Scenario 2:_ user has selected several species in Species Selector and navigate
 
 _Scenario 3:_ User follows direct link to genome browser. From the url, they know genome_id, location and perhaps the focus object, but do not know species information to show in the selected species tab (see e.g. https://xd.adobe.com/view/38482aac-ac76-4d51-57e7-35bd3d85a424-4e79/screen/b8580540-5069-4cc5-9c27-e417170b6c6c/gb-human-gene-1-transcript-select). So there should be an endpoint for getting this information by genome_id:
 
-
 Example objects array contains only ids of example objects, which are then fetched separately
 
 ```typescript
 const genomeInfoResponse = {
-  genome_info: [{
-    genome_id: 'homo_sapiens37',
-    reference_genome_id: null,
-    common_name: 'Human',
-    assembly_name: 'GRCh37',
-    scientific_name: 'Homo sapiens',
-    example_objects: [
-      'gene:ENSG000001',
-      'region:18:189789-189989'
-    ] 
-  }]
-}
+  genome_info: {
+    homo_sapiens37: {
+      genome_id: 'homo_sapiens37',
+      reference_genome_id: null,
+      common_name: 'Human',
+      assembly_name: 'GRCh37',
+      scientific_name: 'Homo sapiens',
+      example_objects: [
+        'human_sapiens37:gene:ENSG000001',
+        'humans_sapiens37:region:18:189789-189989'
+      ]
+    }
+  }
+};
 ```
 
 ## TRACK CATEGORIES
@@ -143,34 +148,116 @@ const trackCategoriesResponse = {
   genome_id: 'homo_sapiens37',
   track_categories: [
     {
-      name:,
-      trackList: [
+      name: 'Genes & transcripts',
+      track_list: [
         {
-          additionalInfo,
-          color,
-          id,
-          label,
-          name
+          additional_info: 'Forward strand',
+          colour: 'DARK_GREY',
+          label: 'Protein coding genes',
+          name: 'gene-pc-fwd'
+        },
+        {
+          additional_info: 'Forward strand',
+          colour: 'GREY',
+          label: 'Other genes',
+          name: 'gene-other-fwd'
+        },
+        {
+          additional_info: 'Reverse strand',
+          colour: 'DARK_GREY',
+          label: 'Protein coding genes',
+          name: 'gene-pc-rev'
+        },
+        {
+          additional_info: 'Reverse strand',
+          colour: 'GREY',
+          label: 'Other genes',
+          name: 'gene-other-rev'
         }
-      ]
+      ],
+      types: ['Genomic']
+    },
+    {
+      name: 'Assembly',
+      track_list: [
+        {
+          label: 'Contigs',
+          name: 'contig'
+        },
+        {
+          label: '%GC',
+          name: 'gc'
+        }
+      ],
+      types: ['Genomic']
+    },
+    {
+      name: 'Comparative genomics',
+      track_list: [],
+      types: ['Genomic']
+    },
+    {
+      name: 'Short variants',
+      track_list: [
+        {
+          label: '1000 Genomes all SNPs & indels',
+          name: 'snps-and-indels'
+        }
+      ],
+      types: ['Variation']
+    },
+    {
+      name: 'Somatic variants',
+      track_list: [],
+      types: ['Variation']
+    },
+    {
+      name: 'Structural variants',
+      track_list: [],
+      types: ['Variation']
+    },
+    {
+      name: 'Experiment design',
+      track_list: [],
+      types: ['Genomic', 'Expression', 'Variation']
+    },
+    {
+      name: 'References & evidence',
+      track_list: [],
+      types: ['Genomic']
+    },
+    {
+      name: 'Regulatory features',
+      track_list: [],
+      types: ['Expression']
+    },
+    {
+      name: 'Gene expression correlations',
+      track_list: [],
+      types: ['Expression']
+    },
+    {
+      name: 'Other regulatory regions',
+      track_list: [],
+      types: ['Expression']
     }
   ]
-}
+};
 ```
-
 
 ## ENSEMBL OBJECT ENDPOINT
 
 _Scenario:_ User navigates to a gene on genome browser. Track panel should show all transcripts related to this gene (see design: https://xd.adobe.com/view/38482aac-ac76-4d51-57e7-35bd3d85a424-4e79/screen/b8580540-5069-4cc5-9c27-e417170b6c6c/gb-human-gene-1-transcript-select). Thus, we need an endpoint for this:
 
-GET `/ensembl_objects/:object_id`, e.g.: `/ensembl_objects/gene:ENSG000001`
+GET `/ensembl_objects?object_id=blah`, e.g.: `/ensembl_objects?object_id=human_sapiens37:gene:ENSG00000139618`
 
 ```typescript
 const objectInfoResponse = {
-  ensembl_object: {
+  ensembl_objects: {
     bio_type: 'protein coding',
     label: 'BRCA2',
-    ensembl_object_id: 'gene:ENSG00000139618',
+    ensembl_object_id: 'human_sapiens37:gene:ENSG00000139618',
+    genome_id: 'human_sapiens37',
     location: {
       chromosome: '13',
       end: 32437359,
@@ -181,43 +268,46 @@ const objectInfoResponse = {
     stable_id: 'ENSG00000139618',
     strand: 'forward'
   }
-}
+};
 ```
+
+This endpoint will not support multiple ensembl objects i.e. only one ensembl object per request can be retrieved.
+
 ## ENSEMBL OBJECT TRACK LIST
 
-GET `/ensembl_objects/:object_id/track_list`
+GET `/ensembl_object/:object_id/track_list`
 
 ```typescript
-const objectTrackListResponse = {
+const objecttrack_listResponse = {
   track_list: [
     {
       additional_info: 'Protein coding',
       child_tracks: [
         {
           additional_info: 'Protein coding',
-          color: 'BLUE',
+          colour: 'BLUE',
           label: 'ENST00000380152.7',
-          ensembl_object_id: 'transcript-1:ENSG00000139618',
+          ensembl_object_id: 'human_sapiens37:transcript:ENST00000380152.7',
           support_level: 'MANE Select',
-          track_name: 'gene-feat-1'
+          track_name: 'gene-feat'
         },
         {
           additional_info: 'Nonsense mediated decay',
-          color: 'GREY',
-          label: '	ENST00000470094.1',
-          ensembl_object_id: 'transcript-2:ENSG00000139618',
+          colour: 'GREY',
+          label: 'ENST00000470094.1',
+          ensembl_object_id: 'humans_sapiens37:transcript:ENST00000470094.1',
           support_level: 'TSL:5',
-          track_name: 'gene-feat-2'
+          track_name: 'gene-feat'
         }
       ],
       label: 'BRCA2',
-      ensembl_object_id: 'gene:ENSG00000139618',
+      ensembl_object_id: 'human_sapiens37:gene:ENSG00000139618',
       track_name: 'gene-feat'
     }
   ]
-}
+};
 ```
- 
 
 # DISCUSS
+
 - Do we want to be able to share Genome Browser views with several species tabs open (e.g. BRCA2 for human and some other region for Mouse, and some other region for Dog, etc.)? If yes, then what should be the mechanism for that (we understand that there is no way we can have this ready for June)?
