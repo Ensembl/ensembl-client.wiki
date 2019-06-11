@@ -118,19 +118,17 @@ Example objects array contains only ids of example objects, which are then fetch
 
 ```typescript
 const genomeInfoResponse = {
-  genome_info: {
-    homo_sapiens37: {
-      genome_id: 'homo_sapiens37',
-      reference_genome_id: null,
-      common_name: 'Human',
-      assembly_name: 'GRCh37',
-      scientific_name: 'Homo sapiens',
-      example_objects: [
-        'gene:ENSG000001',
-        'region:18:189789-189989'
-      ] 
-    }
-  }
+  genome_info: [{
+    genome_id: 'homo_sapiens37',
+    reference_genome_id: null,
+    common_name: 'Human',
+    assembly_name: 'GRCh37',
+    scientific_name: 'Homo sapiens',
+    example_objects: [
+      'gene:ENSG000001',
+      'region:18:189789-189989'
+    ] 
+  }]
 }
 ```
 
