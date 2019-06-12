@@ -148,96 +148,96 @@ const trackCategoriesResponse = {
   genome_id: 'homo_sapiens37',
   track_categories: [
     {
-      name: 'Genes & transcripts',
+      track_category_name: 'Genes & transcripts',
       track_list: [
         {
           additional_info: 'Forward strand',
           colour: 'DARK_GREY',
           label: 'Protein coding genes',
-          name: 'gene-pc-fwd'
+          track_name: 'gene-pc-fwd'
         },
         {
           additional_info: 'Forward strand',
           colour: 'GREY',
           label: 'Other genes',
-          name: 'gene-other-fwd'
+          track_name: 'gene-other-fwd'
         },
         {
           additional_info: 'Reverse strand',
           colour: 'DARK_GREY',
           label: 'Protein coding genes',
-          name: 'gene-pc-rev'
+          track_name: 'gene-pc-rev'
         },
         {
           additional_info: 'Reverse strand',
           colour: 'GREY',
           label: 'Other genes',
-          name: 'gene-other-rev'
+          track_name: 'gene-other-rev'
         }
       ],
       types: ['Genomic']
     },
     {
-      name: 'Assembly',
+      track_category_name: 'Assembly',
       track_list: [
         {
           label: 'Contigs',
-          name: 'contig'
+          track_name: 'contig'
         },
         {
           label: '%GC',
-          name: 'gc'
+          track_name: 'gc'
         }
       ],
       types: ['Genomic']
     },
     {
-      name: 'Comparative genomics',
+      track_category_name: 'Comparative genomics',
       track_list: [],
       types: ['Genomic']
     },
     {
-      name: 'Short variants',
+      track_category_name: 'Short variants',
       track_list: [
         {
           label: '1000 Genomes all SNPs & indels',
-          name: 'snps-and-indels'
+          track_name: 'snps-and-indels'
         }
       ],
       types: ['Variation']
     },
     {
-      name: 'Somatic variants',
+      track_category_name: 'Somatic variants',
       track_list: [],
       types: ['Variation']
     },
     {
-      name: 'Structural variants',
+      track_category_name: 'Structural variants',
       track_list: [],
       types: ['Variation']
     },
     {
-      name: 'Experiment design',
+      track_category_name: 'Experiment design',
       track_list: [],
       types: ['Genomic', 'Expression', 'Variation']
     },
     {
-      name: 'References & evidence',
+      track_category_name: 'References & evidence',
       track_list: [],
       types: ['Genomic']
     },
     {
-      name: 'Regulatory features',
+      track_category_name: 'Regulatory features',
       track_list: [],
       types: ['Expression']
     },
     {
-      name: 'Gene expression correlations',
+      track_category_name: 'Gene expression correlations',
       track_list: [],
       types: ['Expression']
     },
     {
-      name: 'Other regulatory regions',
+      track_category_name: 'Other regulatory regions',
       track_list: [],
       types: ['Expression']
     }
