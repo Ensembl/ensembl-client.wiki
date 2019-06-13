@@ -149,106 +149,106 @@ const trackCategoriesResponse = {
   track_categories: [
     {
       label: 'Genes & transcripts',
-      track_category_name: 'genes-transcripts',
+      track_category_id: 'genes-transcripts',
       track_list: [
         {
           additional_info: 'Forward strand',
           colour: 'DARK_GREY',
           label: 'Protein coding genes',
-          track_name: 'gene-pc-fwd'
+          track_id: 'gene-pc-fwd'
         },
         {
           additional_info: 'Forward strand',
           colour: 'GREY',
           label: 'Other genes',
-          track_name: 'gene-other-fwd'
+          track_id: 'gene-other-fwd'
         },
         {
           additional_info: 'Reverse strand',
           colour: 'DARK_GREY',
           label: 'Protein coding genes',
-          track_name: 'gene-pc-rev'
+          track_id: 'gene-pc-rev'
         },
         {
           additional_info: 'Reverse strand',
           colour: 'GREY',
           label: 'Other genes',
-          track_name: 'gene-other-rev'
+          track_id: 'gene-other-rev'
         }
       ],
       types: ['Genomic']
     },
     {
       label: 'Assembly',
-      track_category_name: 'assembly',
+      track_category_id: 'assembly',
       track_list: [
         {
           label: 'Contigs',
-          track_name: 'contig'
+          track_id: 'contig'
         },
         {
           label: '%GC',
-          track_name: 'gc'
+          track_id: 'gc'
         }
       ],
       types: ['Genomic']
     },
     {
       label: 'Comparative genomics',
-      track_category_name: 'comparative-genomics',
+      track_category_id: 'comparative-genomics',
       track_list: [],
       types: ['Genomic']
     },
     {
       label: 'Short variants',
-      track_category_name: 'short-variants',
+      track_category_id: 'short-variants',
       track_list: [
         {
           label: '1000 Genomes all SNPs & indels',
-          track_name: 'snps-and-indels'
+          track_id: 'snps-and-indels'
         }
       ],
       types: ['Variation']
     },
     {
       label: 'Somatic variants',
-      track_category_name: 'somatic-variants',
+      track_category_id: 'somatic-variants',
       track_list: [],
       types: ['Variation']
     },
     {
       label: 'Structural variants',
-      track_category_name: 'structural-variants',
+      track_category_id: 'structural-variants',
       track_list: [],
       types: ['Variation']
     },
     {
       label: 'Experiment design',
-      track_category_name: 'experiment-design',
+      track_category_id: 'experiment-design',
       track_list: [],
       types: ['Genomic', 'Expression', 'Variation']
     },
     {
       label: 'References & evidence',
-      track_category_name: 'references-evidence',
+      track_category_id: 'references-evidence',
       track_list: [],
       types: ['Genomic']
     },
     {
       label: 'Regulatory features',
-      track_category_name: 'regulatory-features',
+      track_category_id: 'regulatory-features',
       track_list: [],
       types: ['Expression']
     },
     {
       label: 'Gene expression correlations',
-      track_category_name: 'gene-expression',
+      track_category_id: 'gene-expression',
       track_list: [],
       types: ['Expression']
     },
     {
       label: 'Other regulatory regions',
-      track_category_name: 'regulatory-regions',
+      track_category_id: 'regulatory-regions',
       track_list: [],
       types: ['Expression']
     }
@@ -290,32 +290,30 @@ GET `/ensembl_object/:object_id/track_list`
 
 ```typescript
 const objecttrack_listResponse = {
-  track_list: [
-    {
-      additional_info: 'Protein coding',
-      child_tracks: [
-        {
-          additional_info: 'Protein coding',
-          colour: 'BLUE',
-          label: 'ENST00000380152.7',
-          ensembl_object_id: 'human_sapiens37:transcript:ENST00000380152.7',
-          support_level: 'MANE Select',
-          track_name: 'gene-feat'
-        },
-        {
-          additional_info: 'Nonsense mediated decay',
-          colour: 'GREY',
-          label: 'ENST00000470094.1',
-          ensembl_object_id: 'humans_sapiens37:transcript:ENST00000470094.1',
-          support_level: 'TSL:5',
-          track_name: 'gene-feat'
-        }
-      ],
-      label: 'BRCA2',
-      ensembl_object_id: 'human_sapiens37:gene:ENSG00000139618',
-      track_name: 'gene-feat'
-    }
-  ]
+  object_tracks: {
+    additional_info: 'Protein coding',
+    child_tracks: [
+      {
+        additional_info: 'Protein coding',
+        colour: 'BLUE',
+        label: 'ENST00000380152.7',
+        ensembl_object_id: 'human_sapiens37:transcript:ENST00000380152.7',
+        support_level: 'MANE Select',
+        track_id: 'gene-feat'
+      },
+      {
+        additional_info: 'Nonsense mediated decay',
+        colour: 'GREY',
+        label: 'ENST00000470094.1',
+        ensembl_object_id: 'humans_sapiens37:transcript:ENST00000470094.1',
+        support_level: 'TSL:5',
+        track_id: 'gene-feat'
+      }
+    ],
+    label: 'BRCA2',
+    ensembl_object_id: 'human_sapiens37:gene:ENSG00000139618',
+    track_id: 'gene-feat'
+  }
 };
 ```
 
