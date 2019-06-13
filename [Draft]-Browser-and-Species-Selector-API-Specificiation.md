@@ -145,10 +145,11 @@ Rationale for this endpoint: track categories belong to a genome rather than to 
 
 ```typescript
 const trackCategoriesResponse = {
-  genome_id: 'homo_sapiens37',
+  genome_id: 'homo_sapiens38',
   track_categories: [
     {
-      track_category_name: 'Genes & transcripts',
+      label: 'Genes & transcripts',
+      track_category_name: 'genes-transcripts',
       track_list: [
         {
           additional_info: 'Forward strand',
@@ -178,7 +179,8 @@ const trackCategoriesResponse = {
       types: ['Genomic']
     },
     {
-      track_category_name: 'Assembly',
+      label: 'Assembly',
+      track_category_name: 'assembly',
       track_list: [
         {
           label: 'Contigs',
@@ -192,12 +194,14 @@ const trackCategoriesResponse = {
       types: ['Genomic']
     },
     {
-      track_category_name: 'Comparative genomics',
+      label: 'Comparative genomics',
+      track_category_name: 'comparative-genomics',
       track_list: [],
       types: ['Genomic']
     },
     {
-      track_category_name: 'Short variants',
+      label: 'Short variants',
+      track_category_name: 'short-variants',
       track_list: [
         {
           label: '1000 Genomes all SNPs & indels',
@@ -207,37 +211,44 @@ const trackCategoriesResponse = {
       types: ['Variation']
     },
     {
-      track_category_name: 'Somatic variants',
+      label: 'Somatic variants',
+      track_category_name: 'somatic-variants',
       track_list: [],
       types: ['Variation']
     },
     {
-      track_category_name: 'Structural variants',
+      label: 'Structural variants',
+      track_category_name: 'structural-variants',
       track_list: [],
       types: ['Variation']
     },
     {
-      track_category_name: 'Experiment design',
+      label: 'Experiment design',
+      track_category_name: 'experiment-design',
       track_list: [],
       types: ['Genomic', 'Expression', 'Variation']
     },
     {
-      track_category_name: 'References & evidence',
+      label: 'References & evidence',
+      track_category_name: 'references-evidence',
       track_list: [],
       types: ['Genomic']
     },
     {
-      track_category_name: 'Regulatory features',
+      label: 'Regulatory features',
+      track_category_name: 'regulatory-features',
       track_list: [],
       types: ['Expression']
     },
     {
-      track_category_name: 'Gene expression correlations',
+      label: 'Gene expression correlations',
+      track_category_name: 'gene-expression',
       track_list: [],
       types: ['Expression']
     },
     {
-      track_category_name: 'Other regulatory regions',
+      label: 'Other regulatory regions',
+      track_category_name: 'regulatory-regions',
       track_list: [],
       types: ['Expression']
     }
