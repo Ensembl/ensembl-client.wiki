@@ -119,10 +119,12 @@ _Scenario 3:_ User follows direct link to genome browser. From the url, they kno
 
 Example objects array contains only ids of example objects, which are then fetched separately
 
+`GET /genome/info?genome_id=homo_sapiens37&genome_id=homo_sapiens38
+
 ```typescript
 const genomeInfoResponse = {
-  genome_info: {
-    homo_sapiens37: {
+  genome_info: [
+    {
       genome_id: 'homo_sapiens37',
       reference_genome_id: null,
       common_name: 'Human',
@@ -133,7 +135,7 @@ const genomeInfoResponse = {
         'humans_sapiens37:region:18:189789-189989'
       ]
     }
-  }
+  ]
 };
 ```
 
@@ -141,7 +143,7 @@ const genomeInfoResponse = {
 
 Rationale for this endpoint: track categories belong to a genome rather than to an object; but since they are a large payload it would be expensive to include them in the genome_info endpoint
 
-/track_categories?genome_id=... (single genome id)
+/genome/track_categories?genome_id=... (single genome id)
 
 ```typescript
 const trackCategoriesResponse = {
@@ -260,11 +262,11 @@ const trackCategoriesResponse = {
 
 _Scenario:_ User navigates to a gene on genome browser. Track panel should show all transcripts related to this gene (see design: https://xd.adobe.com/view/38482aac-ac76-4d51-57e7-35bd3d85a424-4e79/screen/b8580540-5069-4cc5-9c27-e417170b6c6c/gb-human-gene-1-transcript-select). Thus, we need an endpoint for this:
 
-GET `/ensembl_objects?object_id=blah`, e.g.: `/ensembl_objects?object_id=human_sapiens37:gene:ENSG00000139618`
+GET `/ensembl_objects/info?object_id=human_sapiens37:gene:ENSG00000139618`
 
 ```typescript
 const objectInfoResponse = {
-  ensembl_objects: {
+  ensembl_objects: [{
     bio_type: 'protein coding',
     label: 'BRCA2',
     ensembl_object_id: 'human_sapiens37:gene:ENSG00000139618',
@@ -278,7 +280,7 @@ const objectInfoResponse = {
     spliced_length: 84793,
     stable_id: 'ENSG00000139618',
     strand: 'forward'
-  }
+  }]
 };
 ```
 
@@ -286,10 +288,10 @@ This endpoint will not support multiple ensembl objects i.e. only one ensembl ob
 
 ## ENSEMBL OBJECT TRACK LIST
 
-GET `/ensembl_object/:object_id/track_list`
+GET `/ensembl_objects/track_list?object_id=human_sapiens37:gene:ENSG00000139618`
 
 ```typescript
-const objecttrack_listResponse = {
+const objectTrackListResponse = {
   object_tracks: {
     additional_info: 'Protein coding',
     child_tracks: [
