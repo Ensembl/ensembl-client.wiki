@@ -32,7 +32,7 @@ type DataSet = {
     "stable_id": string
 }
 
-type Homologue = {
+type Homeologue = {
     "type": string,
     "stable_id": string
 }
@@ -42,19 +42,26 @@ type Strain = {
     "stable_id": string
 }
 
+type AdditionalAttribute = {
+    description,
+    displayName,
+    code
+}
+
+
 type EntityViewerSidebarResponse = {
-    "gene_symbol": String,
+    "gene_symbol": string,
     "gene_name": string,
     "stable_id" : string,
     "synonyms": string[],
-    "additional_attributes" : string[],
+    "additional_attributes" : AdditionalAttribute[],
     "function": {
         "description": string | null,
         "provider" : ExternalLink
     },
     "sequence": {
         "transcripts" : Option[],
-        "gene": Option[]
+        "gene": Option[], // Find out if there is any indication to enable these options
         "tark_url" : ExternalLink
     },
     "other_data_sets": DataSet[],
@@ -62,9 +69,16 @@ type EntityViewerSidebarResponse = {
         "assemblies": Assembly[],
         "strains": Strain[]
     },
-    "homeologues": Homologue[],
+    "homeologues": Homeologue[],
     "alternative_alleles" : Allele[],
     "external_references" : ExternalLink[]
 
 }
 ```
+
+
+Questions to ask Kieron:
+* Display name for biotypes
+* A way to retrieve alternative assemblies { assemblies -> gene_id => {species, name}}
+* Specifically retrieve all the external references from the metadata
+
