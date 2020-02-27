@@ -81,7 +81,7 @@ type EntityViewerSidebarResponse = {
 
 Query to GraphQL:
 
-```json
+```typescript
 query Gene($id: String!) {
   gene(stable_id: $id) {
     name
