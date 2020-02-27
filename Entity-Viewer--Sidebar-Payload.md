@@ -1,13 +1,13 @@
 ```typescript
 type Option = {
-    value: string,
-    label: string
+    "value": string,
+    "label": string
 };
 
 type ExternalLink = {
-    label: string | null,
-    url: string,
-    anchor_text: string
+    "label": string | null,
+    "url": string,
+    "anchor_text": string
 }
 
 type Assembly = {
@@ -53,6 +53,7 @@ type EntityViewerSidebarResponse = {
     "gene_symbol": string,
     "gene_name": string,
     "stable_id" : string,
+    "dbprimary_acc" : string, // HGNC:1101
     "synonyms": string[],
     "additional_attributes" : AdditionalAttribute[],
     "function": {
