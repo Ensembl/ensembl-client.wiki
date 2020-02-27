@@ -78,8 +78,54 @@ type EntityViewerSidebarResponse = {
 ```
 
 
+
+Query to GraphQL:
+
+query Gene($id: String!) {
+  gene(stable_id: $id) {
+    name
+    xref {
+        dbprimary_acc
+        display_label
+        external_synonym {
+            synonym
+        }
+        external_db { 
+            db_name
+            id ???
+        }
+    }
+    gene_attrib {
+        value,
+        attribute_type
+    }
+    function {
+        description,
+        provider_id
+    }
+        assembly_name
+    gene_archive {  // ??? - Other assemblies with this Gene & current assembly
+        mapping_session {
+            new_assembly
+        }
+    }
+    alt_allele { 
+        Gene
+    }
+
+    Strains ??? 
+
+    Homeologues ???
+
+    }
+  }
+}
+
+
+
 Questions to ask Kieron:
 * Display name for biotypes
 * A way to retrieve alternative assemblies { assemblies -> gene_id => {species, name}}
 * Specifically retrieve all the external references from the metadata
+
 
