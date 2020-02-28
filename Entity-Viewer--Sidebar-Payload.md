@@ -1,3 +1,87 @@
+GraphQL Schema:
+
+```typescript
+
+type Assembly {
+  name: String!
+  accession_id: String!
+  species: Species!
+}
+
+type Species {
+  scientific_name: String!
+  name: String
+  strains: [Strain!]
+}
+
+type Allele = {
+    allele_name: String!,
+    stable_id: String!
+}
+
+type Homeologue = {
+    type: string,
+    stable_id: string
+}
+
+type Strain = {
+    strain_name: string,
+    stable_id: string
+}
+
+type Attribute = {
+    description: String!
+    displayName: String!
+    code: String!
+}
+
+type MetadataSource {
+  name: String!
+  uri: String!
+}
+
+type Metadata {
+  key: String!
+  value: String!
+  source_uri: String!
+  source: MetadataSource!
+}
+
+type Xref { 
+    description: String
+    label: String!
+    value: String!
+}
+
+type GeneAttribute {
+    value: String!
+    attribute_type: String!
+}
+
+
+type Gene { 
+    symbol: String!
+    externl_reference: Xref!
+    additional_attributes: [Attribute]
+    metadata {
+        function: Metadata
+        name: Metadata!
+        synonyms: [Metadata!]!
+    }
+    allele { 
+        alternative_alleles: [Allele]
+    }
+    assembly {
+        current_assembly: Assembly!
+        other_assemblies: [Assembly]
+    }
+    homeologues: [Homeologue] ???
+}
+
+```
+
+Suggested structure of the transformed payload:
+
 ```typescript
 type Option = {
     "value": string,
@@ -47,8 +131,6 @@ type AdditionalAttribute = {
     displayName,
     code
 }
-
-
 type EntityViewerSidebarResponse = {
     "gene_symbol": string,
     "gene_name": string,
@@ -76,53 +158,6 @@ type EntityViewerSidebarResponse = {
 
 }
 ```
-
-
-
-Query to GraphQL:
-
-```typescript
-query Gene($id: String!) {
-  gene(stable_id: $id) {
-    name
-    xref {
-        dbprimary_acc
-        display_label
-        external_synonym {
-            synonym
-        }
-        external_db { 
-            db_name
-            id ???
-        }
-    }
-    gene_attrib {
-        value,
-        attribute_type
-    }
-    function {
-        description,
-        provider_id
-    }
-        assembly_name
-    gene_archive {  // ??? - Other assemblies with this Gene & current assembly
-        mapping_session {
-            new_assembly
-        }
-    }
-    alt_allele { 
-        Gene
-    }
-
-    Strains ??? 
-
-    Homeologues ???
-
-    }
-  }
-}
-```
-
 
 Questions to ask Kieron:
 * Display name for biotypes
