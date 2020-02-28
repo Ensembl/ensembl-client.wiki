@@ -35,7 +35,7 @@ type Attribute = {
     code: String!
 }
 
-type MetadataSource {
+type Source {
   name: String!
   uri: String!
 }
@@ -44,38 +44,44 @@ type Metadata {
   key: String!
   value: String!
   source_uri: String!
-  source: MetadataSource!
+  source: Source!
 }
 
-type Xref { 
-    description: String
-    label: String!
-    value: String!
+// reference to given entity in other source
+type ExternalReference {
+  source: Source
+  link {
+    text
+    uri
+  }
 }
 
-type GeneAttribute {
-    value: String!
-    attribute_type: String!
+type Attribute {
+    code: String! // protein coding
+    label: String! // Protein Coding
 }
 
 
 type Gene { 
     symbol: String!
-    externl_reference: Xref!
+    so_term: Attribute
+    other_attributes: ???
+    externl_reference: [ExternalReference]
     additional_attributes: [Attribute]
     metadata {
         function: Metadata
         name: Metadata!
         synonyms: [Metadata!]!
     }
-    allele { 
-        alternative_alleles: [Allele]
-    }
     assembly {
         current_assembly: Assembly!
         other_assemblies: [Assembly]
     }
-    homeologues: [Homeologue] ???
+???    alleles or allele_group { 
+        alternative_alleles: [Gene]
+    }
+???    homeologues: {} 
+???    releated_genes: {homeologues, orthologues & alternative_alleles }
 }
 
 ```
