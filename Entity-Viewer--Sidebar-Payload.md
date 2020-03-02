@@ -81,7 +81,7 @@ type Gene {
         alternative_alleles: [Gene]
     }
 ???    homeologues: {} 
-???    releated_genes: {homeologues, orthologues & alternative_alleles }
+???    releated_genes/relationships: {homeologues, orthologues & alternative_alleles }
 }
 
 ```
