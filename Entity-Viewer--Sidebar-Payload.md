@@ -85,6 +85,7 @@ type Gene {
     }
     slice: Slice!
 
+    ??? other_attributes {}
     ??? other_assemblies {}
     ??? alleles or allele_group { alternative_alleles: [Gene] }
     ??? homeologues: {} 
