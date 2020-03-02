@@ -57,31 +57,38 @@ type ExternalReference {
 }
 
 type Attribute {
-    code: String! // protein coding
+    code:  String! // protein coding
     label: String! // Protein Coding
+}
+
+type Slice {
+  region: Region!
+}
+
+
+type Region {
+  name: String!
+  strand: Strand
+  assembly: String!
 }
 
 
 type Gene { 
     symbol: String!
     so_term: Attribute
-    other_attributes: ???
     externl_reference: [ExternalReference]
     additional_attributes: [Attribute]
     metadata {
         function: Metadata
-        name: Metadata!
+        name:     Metadata!
         synonyms: [Metadata!]!
     }
-    assembly {
-        current_assembly: Assembly!
-        other_assemblies: [Assembly]
-    }
-???    alleles or allele_group { 
-        alternative_alleles: [Gene]
-    }
-???    homeologues: {} 
-???    releated_genes/relationships: {homeologues, orthologues & alternative_alleles }
+    slice: Slice!
+
+    ??? other_assemblies {}
+    ??? alleles or allele_group { alternative_alleles: [Gene] }
+    ??? homeologues: {} 
+    ??? releated_genes/relationships: {homeologues, orthologues & alternative_alleles }
 }
 
 ```
