@@ -37,24 +37,24 @@ type Attribute = {
 
 type Source {
   name: String!
-  uri: String!
+  uri: String // may not exist
 }
 
 type Metadata {
-  key: String!
-  value: String!
-  source_uri: String!
-  source: Source!
+  key: String! // external_reference
+  value: String! // ENSG00000139618
+    description: String
+  source_uri: String // url to entity in Expression Atlas
+  source: Source! // Expresion Atlas object
 }
 
 // reference to given entity in other source
-type ExternalReference {
-  source: Source
-  link {
-    text
-    uri
-  }
-}
+// or use Metadata ?
+// type ExternalReference {
+//   source: Source!
+//   display_name: String!
+//     uri: String
+// }
 
 type Attribute {
     code:  String! // protein coding
@@ -65,34 +65,48 @@ type Slice {
   region: Region!
 }
 
-
 type Region {
   name: String!
   strand: Strand
   assembly: String!
 }
 
+type SequenceOntologyTerm: {
+    accession_id: String!
+    code: String!
+    display_name: String!
+}
+
 
 type Gene { 
     symbol: String!
-    so_term: Attribute
-    externl_reference: [ExternalReference]
-    additional_attributes: [Attribute]
+    sequence_ontology_term: SequenceOntologyTerm
+    name: String!
+    alternative_names: [String!]
     metadata {
+        external_references: [Metadata!]
         function: Metadata
         name:     Metadata!
         synonyms: [Metadata!]!
     }
     slice: Slice!
 
-    ??? other_attributes {}
+
     ??? other_assemblies {}
     ??? alleles or allele_group { alternative_alleles: [Gene] }
     ??? homeologues: {} 
     ??? releated_genes/relationships: {homeologues, orthologues & alternative_alleles }
 }
 
+type Transcript {
+    support_level: {
+        code: 'tsl1'
+    }
+    something: [] // MANE select // Ensembl Select // string? { code: string, display_name: string }? 
+}
+
 ```
+
 
 Suggested structure of the transformed payload:
 
@@ -173,9 +187,12 @@ type EntityViewerSidebarResponse = {
 }
 ```
 
-Questions to ask Kieron:
-* Display name for biotypes
+Questions to ask:
 * A way to retrieve alternative assemblies { assemblies -> gene_id => {species, name}}
+
+
+Answered questions:
 * Specifically retrieve all the external references from the metadata
+* Display name for biotypes
 
 
