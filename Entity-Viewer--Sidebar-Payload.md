@@ -10,20 +10,19 @@
 
 
 
-### Discussed questions: 
-* Specifically retrieve all the external references from the metadata
+### Previous discussions: 
+* _How do we specifically retrieve all the external references from the metadata?_
   - External references will either part of the metadata or be a thing on its own. We are still not very sure whether it will have to be handled separately for it to have it's own type.
 
-* Display name for biotypes
+* _How do we get the display name for biotypes?_
   - One solution that was discussed is to make the GraphQL server retrieve the displayName by sending a request to Sequence Ontology lookup while preparing the response for the client
 
-* What are the other attributes? Do we need to display them all?
+* _What are the other attributes? Do we need to display them all?_
   - The will be a lot of junk in the other attributes section if we need to display them all. Instead, we need to make a selected list of all the high-level attributes and display those instead.
 
 
 
-
-GraphQL Schema:
+### Current GraphQL Schema:
 
 ```typescript
 
@@ -133,7 +132,7 @@ type Transcript {
 ```
 
 
-Suggested structure of the transformed payload:
+### Suggested structure of the transformed payload:
 
 ```typescript
 type Option = {
