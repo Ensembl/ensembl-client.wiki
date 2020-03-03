@@ -1,3 +1,28 @@
+### Open questions:
+* A way to retrieve alternative assemblies { assemblies -> gene_id => {species, name}}
+* How do we retrieve homeologues?
+* How do we retrieve orthologues?
+* How do we retrieve alternative_alleles?
+* Should homeologues, orthologues & alternative_alleles be collectively called as relationships?
+* Should the field `length` be a part of Gene or Slice instead of Region?
+* How are we going to handle all the external references that doesn't exist anymore?
+* How are we going to build the working URI for external references? ( The current site does this but most of the links don't work anymore)
+
+
+
+### Discussed questions: 
+* Specifically retrieve all the external references from the metadata
+  - External references will either part of the metadata or be a thing on its own. We are still not very sure whether it will have to be handled separately for it to have it's own type.
+
+* Display name for biotypes
+  - One solution that was discussed is to make the GraphQL server retrieve the displayName by sending a request to Sequence Ontology lookup while preparing the response for the client
+
+* What are the other attributes? Do we need to display them all?
+  - The will be a lot of junk in the other attributes section if we need to display them all. Instead, we need to make a selected list of all the high-level attributes and display those instead.
+
+
+
+
 GraphQL Schema:
 
 ```typescript
@@ -186,13 +211,3 @@ type EntityViewerSidebarResponse = {
 
 }
 ```
-
-Questions to ask:
-* A way to retrieve alternative assemblies { assemblies -> gene_id => {species, name}}
-
-
-Answered questions:
-* Specifically retrieve all the external references from the metadata
-* Display name for biotypes
-
-
