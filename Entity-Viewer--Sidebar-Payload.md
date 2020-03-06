@@ -61,15 +61,15 @@ type Attribute = {
 
 type Source {
   name: String!
-  uri: String // may not exist
+  uri: String // not all sources will have urls
 }
 
 type Metadata {
-  key: String! // external_reference
-  value: String! // ENSG00000139618
-    description: String
-  source_uri: String // url to entity in Expression Atlas
-  source: Source! // Expresion Atlas object
+  key: String! // e.g. "external_reference"
+  value: String! // e.g. "ENSG00000139618"
+  description: String
+  source_uri: String // e.g. url to entity in Expression Atlas
+  source: Source! // e.g. Expresion Atlas object
 }
 
 // reference to given entity in other source
