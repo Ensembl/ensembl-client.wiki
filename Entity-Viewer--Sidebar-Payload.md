@@ -101,12 +101,22 @@ type SequenceOntologyTerm: {
     display_name: String!
 }
 
+type Transcript {
+    stable_id: String!
+    metadata: [Metadata!]
+}
 
 type Gene { 
     symbol: String!
     sequence_ontology_term: SequenceOntologyTerm
     name: String!
     alternative_names: [String!]
+    transcripts: {
+        metadata {
+            external_references: [Metadata!]
+            function: [Metadata]
+        }
+    }
     metadata {
         external_references: [Metadata!]
         function: Metadata
@@ -114,12 +124,7 @@ type Gene {
         synonyms: [Metadata!]!
     }
     slice: Slice!
-
-
-    ??? other_assemblies {}
-    ??? alleles or allele_group { alternative_alleles: [Gene] }
-    ??? homeologues: {} 
-    ??? releated_genes/relationships: {homeologues, orthologues & alternative_alleles }
+    ??? releated_genes/relationships: {homeologues, other_assemblies & alternative_alleles }
 }
 
 type Transcript {
